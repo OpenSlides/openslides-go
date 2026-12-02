@@ -687,7 +687,7 @@ var collectionFields = [...]collectionField{
 	{"organization", "idm_committee_management_key"},
 	{"organization", "idm_identity_key"},
 	{"organization", "idm_mapper_ids"},
-	{"organization", "idm_organization_managment_key"},
+	{"organization", "idm_organization_management_key"},
 	{"organization", "legal_notice"},
 	{"organization", "limit_of_meetings"},
 	{"organization", "limit_of_users"},
@@ -2376,7 +2376,7 @@ func collectionFieldToID(cf string) int {
 		return 683
 	case "organization/idm_mapper_ids":
 		return 684
-	case "organization/idm_organization_managment_key":
+	case "organization/idm_organization_management_key":
 		return 685
 	case "organization/legal_notice":
 		return 686

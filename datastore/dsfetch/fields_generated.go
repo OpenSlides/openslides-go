@@ -6414,8 +6414,8 @@ func (r *Fetch) Organization_IDmMapperIDs(organizationID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
-func (r *Fetch) Organization_IDmOrganizationManagmentKey(organizationID int) *ValueString {
-	key, err := dskey.FromParts("organization", organizationID, "idm_organization_managment_key")
+func (r *Fetch) Organization_IDmOrganizationManagementKey(organizationID int) *ValueString {
+	key, err := dskey.FromParts("organization", organizationID, "idm_organization_management_key")
 	if err != nil {
 		return &ValueString{err: err}
 	}

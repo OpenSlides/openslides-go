@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '7403a31075dd771c5141bb89c70e9998'
+-- MODELS_YML_CHECKSUM = '4656783150700f42c4c46ce72161aa6d'
 
 
 -- ENUM definitions
@@ -1154,7 +1154,8 @@ CREATE TABLE idm_mapping_t (
     allow_update boolean,
     override_default boolean,
     mapper_id integer
-        CONSTRAINT required_idm_mapping_mapper_id NOT NULL
+        CONSTRAINT required_idm_mapping_mapper_id NOT NULL,
+    CONSTRAINT unique_idm_mapping_mapper_id_os_field UNIQUE (mapper_id, os_field)
 );
 
 
@@ -1977,7 +1978,7 @@ CREATE TABLE organization_t (
     saml_metadata_sp text,
     saml_private_key text,
     idm_identity_key varchar(256),
-    idm_organization_managment_key varchar(256),
+    idm_organization_management_key varchar(256),
     idm_committee_management_key varchar(256),
     theme_id integer
         CONSTRAINT required_organization_theme_id NOT NULL
@@ -2007,7 +2008,7 @@ This email was generated automatically.',
 comment on column organization_t.limit_of_meetings is 'Maximum of active meetings for the whole organization. 0 means no limitation at all';
 comment on column organization_t.limit_of_users is 'Maximum of active users for the whole organization. 0 means no limitation at all';
 comment on column organization_t.idm_identity_key is 'Attribute in the idm data that identifies the user. Used to match against committees identity_key to determine membership.';
-comment on column organization_t.idm_organization_managment_key is 'String attribute in the idm data that identifies the users organization management level. Accepted values are "can_manage_organization" and "can_manage_users". All other values, including "superadmin", are not accepted.';
+comment on column organization_t.idm_organization_management_key is 'String attribute in the idm data that identifies the users organization management level. Accepted values are "can_manage_organization" and "can_manage_users". All other values, including "superadmin", are not accepted.';
 comment on column organization_t.idm_committee_management_key is 'Attribute in the idm data that identifies the users committee management rights. Formatted as a list of exact committee identity_keys.';
 
 

@@ -1129,7 +1129,7 @@ var RestrictionModes = map[string]string{
 	"organization/idm_committee_management_key":                 "C",
 	"organization/idm_identity_key":                             "C",
 	"organization/idm_mapper_ids":                               "C",
-	"organization/idm_organization_managment_key":               "C",
+	"organization/idm_organization_management_key":              "C",
 	"organization/limit_of_meetings":                            "C",
 	"organization/limit_of_users":                               "C",
 	"organization/user_ids":                                     "C",

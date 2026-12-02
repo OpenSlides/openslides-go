@@ -5642,7 +5642,7 @@ type Organization struct {
 	IDmCommitteeManagementKey               string
 	IDmIDentityKey                          string
 	IDmMapperIDs                            []int
-	IDmOrganizationManagmentKey             string
+	IDmOrganizationManagementKey            string
 	LegalNotice                             string
 	LimitOfMeetings                         int
 	LimitOfUsers                            int
@@ -5706,7 +5706,7 @@ func (b *organizationBuilder) lazy(ds *Fetch, id int) *Organization {
 	ds.Organization_IDmCommitteeManagementKey(id).Lazy(&c.IDmCommitteeManagementKey)
 	ds.Organization_IDmIDentityKey(id).Lazy(&c.IDmIDentityKey)
 	ds.Organization_IDmMapperIDs(id).Lazy(&c.IDmMapperIDs)
-	ds.Organization_IDmOrganizationManagmentKey(id).Lazy(&c.IDmOrganizationManagmentKey)
+	ds.Organization_IDmOrganizationManagementKey(id).Lazy(&c.IDmOrganizationManagementKey)
 	ds.Organization_LegalNotice(id).Lazy(&c.LegalNotice)
 	ds.Organization_LimitOfMeetings(id).Lazy(&c.LimitOfMeetings)
 	ds.Organization_LimitOfUsers(id).Lazy(&c.LimitOfUsers)
