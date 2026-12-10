@@ -2445,6 +2445,15 @@ func (r *Fetch) MeetingUser_PersonalNoteIDs(meetingUserID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
+func (r *Fetch) MeetingUser_PollDelegatedEntitledUserIDs(meetingUserID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting_user", meetingUserID, "poll_delegated_entitled_user_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
 func (r *Fetch) MeetingUser_PollEntitledUserIDs(meetingUserID int) *ValueIntSlice {
 	key, err := dskey.FromParts("meeting_user", meetingUserID, "poll_entitled_user_ids")
 	if err != nil {
@@ -6801,6 +6810,15 @@ func (r *Fetch) PollConfigStvScottish_Posts(pollConfigStvScottishID int) *ValueI
 	return &ValueInt{fetch: r, key: key}
 }
 
+func (r *Fetch) PollEntitledUser_DelegatedMeetingUserID(pollEntitledUserID int) *ValueMaybeInt {
+	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "delegated_meeting_user_id")
+	if err != nil {
+		return &ValueMaybeInt{err: err}
+	}
+
+	return &ValueMaybeInt{fetch: r, key: key}
+}
+
 func (r *Fetch) PollEntitledUser_ID(pollEntitledUserID int) *ValueInt {
 	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "id")
 	if err != nil {
@@ -6817,6 +6835,24 @@ func (r *Fetch) PollEntitledUser_MeetingUserID(pollEntitledUserID int) *ValueMay
 	}
 
 	return &ValueMaybeInt{fetch: r, key: key}
+}
+
+func (r *Fetch) PollEntitledUser_OriginalDelegatedMeetingUserID(pollEntitledUserID int) *ValueInt {
+	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "original_delegated_meeting_user_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) PollEntitledUser_OriginalMeetingUserID(pollEntitledUserID int) *ValueInt {
+	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "original_meeting_user_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
 }
 
 func (r *Fetch) PollEntitledUser_PollID(pollEntitledUserID int) *ValueInt {

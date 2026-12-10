@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '77fed5898af77a1986d039d3b1d6599e'
+-- MODELS_YML_CHECKSUM = '9b0967c6a32f16dc3f94fcb5ebffc69e'
 
 
 -- ENUM definitions
@@ -72,7 +72,7 @@ CREATE TYPE enum_poll_config_rating_approval_onehundred_percent_base AS ENUM ('y
 
 CREATE TYPE enum_poll_config_rating_score_onehundred_percent_base AS ENUM ('no_general', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
 
-CREATE TYPE enum_poll_config_selection_onehundred_percent_base AS ENUM ('no_general', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
+CREATE TYPE enum_poll_config_selection_onehundred_percent_base AS ENUM ('no_general', 'no_nota', 'no_empty', 'valid', 'cast', 'entitled', 'entitled_present', 'disabled');
 
 CREATE TYPE enum_speaker_speech_state AS ENUM ('contribution', 'pro', 'contra', 'intervention', 'interposed_question');
 
@@ -2154,8 +2154,11 @@ CREATE TABLE poll_entitled_user_t (
     poll_id integer
         CONSTRAINT required_poll_entitled_user_poll_id NOT NULL,
     meeting_user_id integer,
+    delegated_meeting_user_id integer,
     present boolean
         CONSTRAINT required_poll_entitled_user_present NOT NULL,
+    original_meeting_user_id integer,
+    original_delegated_meeting_user_id integer,
     CONSTRAINT unique_poll_entitled_user_poll_id_meeting_user_id UNIQUE (poll_id, meeting_user_id) DEFERRABLE
 );
 
@@ -3239,6 +3242,7 @@ array(select p.id from poll_option_t p where p.content_object_id_meeting_user_id
 array(select p.id from poll_ballot_user_t p where p.acting_meeting_user_id = m.id ORDER BY p.id) as acting_ballot_ids,
 array(select p.id from poll_ballot_user_t p where p.represented_meeting_user_id = m.id ORDER BY p.id) as represented_ballot_ids,
 array(select p.id from poll_entitled_user_t p where p.meeting_user_id = m.id ORDER BY p.id) as poll_entitled_user_ids,
+array(select p.id from poll_entitled_user_t p where p.delegated_meeting_user_id = m.id ORDER BY p.id) as poll_delegated_entitled_user_ids,
 array(select c.id from chat_message_t c where c.meeting_user_id = m.id ORDER BY c.id) as chat_message_ids,
 array(select n.group_id from nm_group_meeting_user_ids_meeting_user_t n where n.meeting_user_id = m.id ORDER BY n.group_id) as group_ids,
 array(select n.structure_level_id from nm_meeting_user_structure_level_ids_structure_level_t n where n.meeting_user_id = m.id ORDER BY n.structure_level_id) as structure_level_ids
@@ -3755,6 +3759,8 @@ ALTER TABLE poll_entitled_user_t ADD CONSTRAINT fk_poll_entitled_user_t_poll_id_
 CREATE INDEX idx_poll_entitled_user_t_poll_id ON poll_entitled_user_t (poll_id);
 ALTER TABLE poll_entitled_user_t ADD CONSTRAINT fk_poll_entitled_user_t_meeting_user_id_meeting_user_t_id FOREIGN KEY(meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_poll_entitled_user_t_meeting_user_id ON poll_entitled_user_t (meeting_user_id);
+ALTER TABLE poll_entitled_user_t ADD CONSTRAINT fk_poll_entitled_user_t_delegated_meeting_user_id_meetina8ab600 FOREIGN KEY(delegated_meeting_user_id) REFERENCES meeting_user_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_poll_entitled_user_t_delegated_meeting_user_id ON poll_entitled_user_t (delegated_meeting_user_id);
 
 ALTER TABLE poll_option_t ADD CONSTRAINT fk_poll_option_t_poll_id_poll_t_id FOREIGN KEY(poll_id) REFERENCES poll_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_poll_option_t_poll_id ON poll_option_t (poll_id);
@@ -4412,6 +4418,16 @@ FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_ballot', 'poll_id');
 -- definition trigger prevent_updates for poll_ballot_user.poll_id
 CREATE TRIGGER tr_constant_poll_ballot_user_poll_id BEFORE UPDATE OF poll_id ON poll_ballot_user_t
 FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_ballot_user', 'poll_id');
+
+
+-- definition trigger prevent_updates for poll_entitled_user.poll_id
+CREATE TRIGGER tr_constant_poll_entitled_user_poll_id BEFORE UPDATE OF poll_id ON poll_entitled_user_t
+FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_entitled_user', 'poll_id');
+
+
+-- definition trigger prevent_updates for poll_option.poll_id
+CREATE TRIGGER tr_constant_poll_option_poll_id BEFORE UPDATE OF poll_id ON poll_option_t
+FOR EACH ROW EXECUTE FUNCTION prevent_updates('poll_option', 'poll_id');
 
 
 -- definition trigger prevent_updates for projection.content_object_id
@@ -5368,6 +5384,9 @@ FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('poll', 'poll_id', 'en
 -- notify trigger for poll_entitled_user_t.meeting_user_id
 CREATE TRIGGER tr_log_poll_entitled_user_meeting_user_id AFTER INSERT OR UPDATE OF meeting_user_id OR DELETE ON poll_entitled_user_t
 FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting_user', 'meeting_user_id', 'poll_entitled_user_ids');
+-- notify trigger for poll_entitled_user_t.delegated_meeting_user_id
+CREATE TRIGGER tr_log_poll_entitled_user_delegated_meeting_user_id AFTER INSERT OR UPDATE OF delegated_meeting_user_id OR DELETE ON poll_entitled_user_t
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting_user', 'delegated_meeting_user_id', 'poll_delegated_entitled_user_ids');
 
 -- notify triggers for poll_option_t fields
 CREATE TRIGGER tr_log_poll_option AFTER INSERT OR UPDATE OR DELETE ON poll_option_t
@@ -6452,6 +6471,7 @@ SQL nt:1Gr => meeting_user/poll_option_ids:-> poll_option/content_object_id
 SQL nt:1r => meeting_user/acting_ballot_ids:-> poll_ballot_user/acting_meeting_user_id
 SQL nt:1r => meeting_user/represented_ballot_ids:-> poll_ballot_user/represented_meeting_user_id
 SQL nt:1r => meeting_user/poll_entitled_user_ids:-> poll_entitled_user/meeting_user_id
+SQL nt:1r => meeting_user/poll_delegated_entitled_user_ids:-> poll_entitled_user/delegated_meeting_user_id
 SQL nt:1r => meeting_user/chat_message_ids:-> chat_message/meeting_user_id
 SQL ntR:nt => meeting_user/group_ids:-> group/meeting_user_ids
 SQL nt:nt => meeting_user/structure_level_ids:-> structure_level/meeting_user_ids
@@ -6597,6 +6617,7 @@ SQL 1tR:1GrR => poll_config_stv_scottish/poll_id:-> poll/config_id
 
 FIELD 1rR:nt => poll_entitled_user/poll_id:-> poll/entitled_user_ids
 FIELD 1r:nt => poll_entitled_user/meeting_user_id:-> meeting_user/poll_entitled_user_ids
+FIELD 1r:nt => poll_entitled_user/delegated_meeting_user_id:-> meeting_user/poll_delegated_entitled_user_ids
 
 FIELD 1rR:nt => poll_option/poll_id:-> poll/option_ids
 FIELD 1Gr:nt,nt => poll_option/content_object_id:-> meeting_user/poll_option_ids,user/poll_option_ids

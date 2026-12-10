@@ -270,6 +270,8 @@ type PollConfigSelection_OnehundredPercentBase string
 
 const (
 	PollConfigSelection_OnehundredPercentBaseNoGeneral       PollConfigSelection_OnehundredPercentBase = "no_general"
+	PollConfigSelection_OnehundredPercentBaseNoNota          PollConfigSelection_OnehundredPercentBase = "no_nota"
+	PollConfigSelection_OnehundredPercentBaseNoEmpty         PollConfigSelection_OnehundredPercentBase = "no_empty"
 	PollConfigSelection_OnehundredPercentBaseValid           PollConfigSelection_OnehundredPercentBase = "valid"
 	PollConfigSelection_OnehundredPercentBaseCast            PollConfigSelection_OnehundredPercentBase = "cast"
 	PollConfigSelection_OnehundredPercentBaseEntitled        PollConfigSelection_OnehundredPercentBase = "entitled"

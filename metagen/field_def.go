@@ -146,6 +146,7 @@ var RelationFields = map[string]string{
 	"poll_config_rating_score/poll_id":                                       "poll/config_id",
 	"poll_config_selection/poll_id":                                          "poll/config_id",
 	"poll_config_stv_scottish/poll_id":                                       "poll/config_id",
+	"poll_entitled_user/delegated_meeting_user_id":                           "meeting_user/poll_delegated_entitled_user_ids",
 	"poll_entitled_user/meeting_user_id":                                     "meeting_user/poll_entitled_user_ids",
 	"poll_entitled_user/poll_id":                                             "poll/entitled_user_ids",
 	"poll_option/poll_id":                                                    "poll/option_ids",
@@ -302,6 +303,7 @@ var RelationListFields = map[string]string{
 	"meeting_user/motion_supporter_ids":                        "motion_supporter/meeting_user_id",
 	"meeting_user/motion_working_group_speaker_ids":            "motion_working_group_speaker/meeting_user_id",
 	"meeting_user/personal_note_ids":                           "personal_note/meeting_user_id",
+	"meeting_user/poll_delegated_entitled_user_ids":            "poll_entitled_user/delegated_meeting_user_id",
 	"meeting_user/poll_entitled_user_ids":                      "poll_entitled_user/meeting_user_id",
 	"meeting_user/poll_option_ids":                             "poll_option/content_object_id",
 	"meeting_user/represented_ballot_ids":                      "poll_ballot_user/represented_meeting_user_id",
@@ -851,6 +853,7 @@ var RestrictionModes = map[string]string{
 	"meeting_user/motion_supporter_ids":             "A",
 	"meeting_user/motion_working_group_speaker_ids": "A",
 	"meeting_user/number":                           "A",
+	"meeting_user/poll_delegated_entitled_user_ids": "A",
 	"meeting_user/poll_entitled_user_ids":           "A",
 	"meeting_user/poll_option_ids":                  "A",
 	"meeting_user/represented_ballot_ids":           "A",
@@ -1189,10 +1192,13 @@ var RestrictionModes = map[string]string{
 	"poll_config_stv_scottish/posts":   "A",
 
 	// poll_entitled_user
-	"poll_entitled_user/id":              "A",
-	"poll_entitled_user/meeting_user_id": "A",
-	"poll_entitled_user/poll_id":         "A",
-	"poll_entitled_user/present":         "A",
+	"poll_entitled_user/delegated_meeting_user_id":          "A",
+	"poll_entitled_user/id":                                 "A",
+	"poll_entitled_user/meeting_user_id":                    "A",
+	"poll_entitled_user/original_delegated_meeting_user_id": "A",
+	"poll_entitled_user/original_meeting_user_id":           "A",
+	"poll_entitled_user/poll_id":                            "A",
+	"poll_entitled_user/present":                            "A",
 
 	// poll_option
 	"poll_option/content_object_id": "A",

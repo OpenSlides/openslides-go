@@ -4059,6 +4059,7 @@ type MeetingUser struct {
 	MotionWorkingGroupSpeakerIDs  []int
 	Number                        string
 	PersonalNoteIDs               []int
+	PollDelegatedEntitledUserIDs  []int
 	PollEntitledUserIDs           []int
 	PollOptionIDs                 []int
 	RepresentedBallotIDs          []int
@@ -4078,6 +4079,7 @@ type MeetingUser struct {
 	MotionSupporterList           []MotionSupporter
 	MotionWorkingGroupSpeakerList []MotionWorkingGroupSpeaker
 	PersonalNoteList              []PersonalNote
+	PollDelegatedEntitledUserList []PollEntitledUser
 	PollEntitledUserList          []PollEntitledUser
 	PollOptionList                []PollOption
 	RepresentedBallotList         []PollBallotUser
@@ -4110,6 +4112,7 @@ func (b *meetingUserBuilder) lazy(ds *Fetch, idI any) *MeetingUser {
 	ds.MeetingUser_MotionWorkingGroupSpeakerIDs(id).Lazy(&c.MotionWorkingGroupSpeakerIDs)
 	ds.MeetingUser_Number(id).Lazy(&c.Number)
 	ds.MeetingUser_PersonalNoteIDs(id).Lazy(&c.PersonalNoteIDs)
+	ds.MeetingUser_PollDelegatedEntitledUserIDs(id).Lazy(&c.PollDelegatedEntitledUserIDs)
 	ds.MeetingUser_PollEntitledUserIDs(id).Lazy(&c.PollEntitledUserIDs)
 	ds.MeetingUser_PollOptionIDs(id).Lazy(&c.PollOptionIDs)
 	ds.MeetingUser_RepresentedBallotIDs(id).Lazy(&c.RepresentedBallotIDs)
@@ -4252,6 +4255,19 @@ func (b *meetingUserBuilder) PersonalNoteList() *personalNoteBuilder {
 			relField: "PersonalNoteList",
 			many:     true,
 			conv:     func(p *PersonalNote) PersonalNote { return *p },
+		},
+	}
+}
+
+func (b *meetingUserBuilder) PollDelegatedEntitledUserList() *pollEntitledUserBuilder {
+	return &pollEntitledUserBuilder{
+		builder: builder[pollEntitledUserBuilder, *pollEntitledUserBuilder, PollEntitledUser, *PollEntitledUser]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "PollDelegatedEntitledUserIDs",
+			relField: "PollDelegatedEntitledUserList",
+			many:     true,
+			conv:     func(p *PollEntitledUser) PollEntitledUser { return *p },
 		},
 	}
 }
@@ -7312,12 +7328,16 @@ func (r *Fetch) PollConfigStvScottish(ids ...int) *pollConfigStvScottishBuilder 
 
 // PollEntitledUser has all fields from poll_entitled_user.
 type PollEntitledUser struct {
-	ID            int
-	MeetingUserID dsfetch.Maybe[int]
-	PollID        int
-	Present       bool
-	MeetingUser   *dsfetch.Maybe[MeetingUser]
-	Poll          *Poll
+	DelegatedMeetingUserID         dsfetch.Maybe[int]
+	ID                             int
+	MeetingUserID                  dsfetch.Maybe[int]
+	OriginalDelegatedMeetingUserID int
+	OriginalMeetingUserID          int
+	PollID                         int
+	Present                        bool
+	DelegatedMeetingUser           *dsfetch.Maybe[MeetingUser]
+	MeetingUser                    *dsfetch.Maybe[MeetingUser]
+	Poll                           *Poll
 }
 
 type pollEntitledUserBuilder struct {
@@ -7327,8 +7347,11 @@ type pollEntitledUserBuilder struct {
 func (b *pollEntitledUserBuilder) lazy(ds *Fetch, idI any) *PollEntitledUser {
 	id := idI.(int)
 	c := PollEntitledUser{}
+	ds.PollEntitledUser_DelegatedMeetingUserID(id).Lazy(&c.DelegatedMeetingUserID)
 	ds.PollEntitledUser_ID(id).Lazy(&c.ID)
 	ds.PollEntitledUser_MeetingUserID(id).Lazy(&c.MeetingUserID)
+	ds.PollEntitledUser_OriginalDelegatedMeetingUserID(id).Lazy(&c.OriginalDelegatedMeetingUserID)
+	ds.PollEntitledUser_OriginalMeetingUserID(id).Lazy(&c.OriginalMeetingUserID)
 	ds.PollEntitledUser_PollID(id).Lazy(&c.PollID)
 	ds.PollEntitledUser_Present(id).Lazy(&c.Present)
 	return &c
@@ -7337,6 +7360,18 @@ func (b *pollEntitledUserBuilder) lazy(ds *Fetch, idI any) *PollEntitledUser {
 func (b *pollEntitledUserBuilder) Preload(rel builderWrapperI) *pollEntitledUserBuilder {
 	b.builder.Preload(rel)
 	return b
+}
+
+func (b *pollEntitledUserBuilder) DelegatedMeetingUser() *meetingUserBuilder {
+	return &meetingUserBuilder{
+		builder: builder[meetingUserBuilder, *meetingUserBuilder, MeetingUser, *MeetingUser]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "DelegatedMeetingUserID",
+			relField: "DelegatedMeetingUser",
+			conv:     func(p *MeetingUser) MeetingUser { return *p },
+		},
+	}
 }
 
 func (b *pollEntitledUserBuilder) MeetingUser() *meetingUserBuilder {
