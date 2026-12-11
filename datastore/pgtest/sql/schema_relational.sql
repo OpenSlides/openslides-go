@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '9b0967c6a32f16dc3f94fcb5ebffc69e'
+-- MODELS_YML_CHECKSUM = '473d6ccd135226348478fa250fa75a4c'
 
 
 -- ENUM definitions
@@ -1555,6 +1555,8 @@ CREATE TABLE meeting_poll_setting_t (
         CONSTRAINT default_meeting_poll_setting_sort_result_by_votes DEFAULT True,
     allow_live_voting boolean
         CONSTRAINT default_meeting_poll_setting_allow_live_voting DEFAULT False,
+    enable_majorities boolean
+        CONSTRAINT default_meeting_poll_setting_enable_majorities DEFAULT True,
     enable_max_yes_votes boolean
         CONSTRAINT default_meeting_poll_setting_enable_max_yes_votes DEFAULT False,
     enable_cumulative_voting boolean

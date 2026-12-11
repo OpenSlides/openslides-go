@@ -2193,6 +2193,15 @@ func (r *Fetch) MeetingPollSetting_EnableLiveVoting(meetingPollSettingID int) *V
 	return &ValueBool{fetch: r, key: key}
 }
 
+func (r *Fetch) MeetingPollSetting_EnableMajorities(meetingPollSettingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting_poll_setting", meetingPollSettingID, "enable_majorities")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
 func (r *Fetch) MeetingPollSetting_EnableMaxOptionsLimit(meetingPollSettingID int) *ValueBool {
 	key, err := dskey.FromParts("meeting_poll_setting", meetingPollSettingID, "enable_max_options_limit")
 	if err != nil {

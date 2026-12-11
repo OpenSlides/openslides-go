@@ -3920,6 +3920,7 @@ type MeetingPollSetting struct {
 	AllowLiveVoting                       bool
 	EnableCumulativeVoting                bool
 	EnableLiveVoting                      bool
+	EnableMajorities                      bool
 	EnableMaxOptionsLimit                 bool
 	EnableMaxYesVotes                     bool
 	GroupIDs                              []int
@@ -3950,6 +3951,7 @@ func (b *meetingPollSettingBuilder) lazy(ds *Fetch, idI any) *MeetingPollSetting
 	ds.MeetingPollSetting_AllowLiveVoting(id).Lazy(&c.AllowLiveVoting)
 	ds.MeetingPollSetting_EnableCumulativeVoting(id).Lazy(&c.EnableCumulativeVoting)
 	ds.MeetingPollSetting_EnableLiveVoting(id).Lazy(&c.EnableLiveVoting)
+	ds.MeetingPollSetting_EnableMajorities(id).Lazy(&c.EnableMajorities)
 	ds.MeetingPollSetting_EnableMaxOptionsLimit(id).Lazy(&c.EnableMaxOptionsLimit)
 	ds.MeetingPollSetting_EnableMaxYesVotes(id).Lazy(&c.EnableMaxYesVotes)
 	ds.MeetingPollSetting_GroupIDs(id).Lazy(&c.GroupIDs)

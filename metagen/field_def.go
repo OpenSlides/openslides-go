@@ -827,6 +827,7 @@ var RestrictionModes = map[string]string{
 	"meeting_poll_setting/allow_live_voting":                            "A",
 	"meeting_poll_setting/enable_cumulative_voting":                     "A",
 	"meeting_poll_setting/enable_live_voting":                           "A",
+	"meeting_poll_setting/enable_majorities":                            "A",
 	"meeting_poll_setting/enable_max_options_limit":                     "A",
 	"meeting_poll_setting/enable_max_yes_votes":                         "A",
 	"meeting_poll_setting/group_ids":                                    "A",
