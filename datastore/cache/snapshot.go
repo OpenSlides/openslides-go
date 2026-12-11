@@ -35,9 +35,9 @@ func (s Snapshot) Get(ctx context.Context, keys ...dskey.Key) (map[dskey.Key][]b
 			return nil, IncompleteSnapshotError{notFound}
 		}
 		if len(notFound) < 10 {
-			oslog.Warn("The keys %v are requested but not in the snapshot", notFound)
+			oslog.Debug("The keys %v are requested but not in the snapshot", notFound)
 		} else {
-			oslog.Warn("%d keys are requested but not in the snapshot", len(notFound))
+			oslog.Debug("%d keys are requested but not in the snapshot", len(notFound))
 		}
 
 		found, err := s.notFoundHandler.Get(ctx, notFound...)
