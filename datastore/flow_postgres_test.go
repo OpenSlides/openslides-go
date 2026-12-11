@@ -60,7 +60,7 @@ func TestFlowPostgres(t *testing.T) {
 			INSERT INTO "user" (id, username) values (10,'hugo');
 			`,
 			map[string][]byte{
-				"user/10/meeting_user_ids": nil,
+				"user/10/meeting_user_ids": []byte(`[]`),
 			},
 		},
 		{
