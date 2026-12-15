@@ -420,6 +420,39 @@ func (r *Fetch) AssignmentCandidate(ids ...int) *assignmentCandidateBuilder {
 	}
 }
 
+// BlockedSessions has all fields from blocked_sessions.
+type BlockedSessions struct {
+	ID        int
+	SessionID string
+	Timestamp int
+}
+
+type blockedSessionsBuilder struct {
+	builder[blockedSessionsBuilder, *blockedSessionsBuilder, BlockedSessions]
+}
+
+func (b *blockedSessionsBuilder) lazy(ds *Fetch, id int) *BlockedSessions {
+	c := BlockedSessions{}
+	ds.BlockedSessions_ID(id).Lazy(&c.ID)
+	ds.BlockedSessions_SessionID(id).Lazy(&c.SessionID)
+	ds.BlockedSessions_Timestamp(id).Lazy(&c.Timestamp)
+	return &c
+}
+
+func (b *blockedSessionsBuilder) Preload(rel builderWrapperI) *blockedSessionsBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (r *Fetch) BlockedSessions(ids ...int) *blockedSessionsBuilder {
+	return &blockedSessionsBuilder{
+		builder: builder[blockedSessionsBuilder, *blockedSessionsBuilder, BlockedSessions]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
 // ChatGroup has all fields from chat_group.
 type ChatGroup struct {
 	ChatMessageIDs  []int
@@ -1395,6 +1428,41 @@ func (b *listOfSpeakersBuilder) StructureLevelListOfSpeakersList() *structureLev
 func (r *Fetch) ListOfSpeakers(ids ...int) *listOfSpeakersBuilder {
 	return &listOfSpeakersBuilder{
 		builder: builder[listOfSpeakersBuilder, *listOfSpeakersBuilder, ListOfSpeakers]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
+// MagicLinks has all fields from magic_links.
+type MagicLinks struct {
+	ID        int
+	IDpID     string
+	Timestamp int
+	TokenHash string
+}
+
+type magicLinksBuilder struct {
+	builder[magicLinksBuilder, *magicLinksBuilder, MagicLinks]
+}
+
+func (b *magicLinksBuilder) lazy(ds *Fetch, id int) *MagicLinks {
+	c := MagicLinks{}
+	ds.MagicLinks_ID(id).Lazy(&c.ID)
+	ds.MagicLinks_IDpID(id).Lazy(&c.IDpID)
+	ds.MagicLinks_Timestamp(id).Lazy(&c.Timestamp)
+	ds.MagicLinks_TokenHash(id).Lazy(&c.TokenHash)
+	return &c
+}
+
+func (b *magicLinksBuilder) Preload(rel builderWrapperI) *magicLinksBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (r *Fetch) MagicLinks(ids ...int) *magicLinksBuilder {
+	return &magicLinksBuilder{
+		builder: builder[magicLinksBuilder, *magicLinksBuilder, MagicLinks]{
 			ids:   ids,
 			fetch: r,
 		},
@@ -7382,7 +7450,6 @@ type User struct {
 	CanChangeOwnPassword        bool
 	CommitteeIDs                []int
 	CommitteeManagementIDs      []int
-	DefaultPassword             string
 	DefaultVoteWeight           decimal.Decimal
 	DelegatedVoteIDs            []int
 	Email                       string
@@ -7393,6 +7460,7 @@ type User struct {
 	HistoryPositionIDs          []int
 	HomeCommitteeID             dsfetch.Maybe[int]
 	ID                          int
+	IDpID                       string
 	IsActive                    bool
 	IsDemoUser                  bool
 	IsPhysicalPerson            bool
@@ -7406,11 +7474,9 @@ type User struct {
 	OptionIDs                   []int
 	OrganizationID              int
 	OrganizationManagementLevel dstypes.User_OrganizationManagementLevel
-	Password                    string
 	PollCandidateIDs            []int
 	PollVotedIDs                []int
 	Pronoun                     string
-	SamlID                      string
 	Title                       string
 	Username                    string
 	VoteIDs                     []int
@@ -7440,7 +7506,6 @@ func (b *userBuilder) lazy(ds *Fetch, id int) *User {
 	ds.User_CanChangeOwnPassword(id).Lazy(&c.CanChangeOwnPassword)
 	ds.User_CommitteeIDs(id).Lazy(&c.CommitteeIDs)
 	ds.User_CommitteeManagementIDs(id).Lazy(&c.CommitteeManagementIDs)
-	ds.User_DefaultPassword(id).Lazy(&c.DefaultPassword)
 	ds.User_DefaultVoteWeight(id).Lazy(&c.DefaultVoteWeight)
 	ds.User_DelegatedVoteIDs(id).Lazy(&c.DelegatedVoteIDs)
 	ds.User_Email(id).Lazy(&c.Email)
@@ -7451,6 +7516,7 @@ func (b *userBuilder) lazy(ds *Fetch, id int) *User {
 	ds.User_HistoryPositionIDs(id).Lazy(&c.HistoryPositionIDs)
 	ds.User_HomeCommitteeID(id).Lazy(&c.HomeCommitteeID)
 	ds.User_ID(id).Lazy(&c.ID)
+	ds.User_IDpID(id).Lazy(&c.IDpID)
 	ds.User_IsActive(id).Lazy(&c.IsActive)
 	ds.User_IsDemoUser(id).Lazy(&c.IsDemoUser)
 	ds.User_IsPhysicalPerson(id).Lazy(&c.IsPhysicalPerson)
@@ -7464,11 +7530,9 @@ func (b *userBuilder) lazy(ds *Fetch, id int) *User {
 	ds.User_OptionIDs(id).Lazy(&c.OptionIDs)
 	ds.User_OrganizationID(id).Lazy(&c.OrganizationID)
 	ds.User_OrganizationManagementLevel(id).Lazy(&c.OrganizationManagementLevel)
-	ds.User_Password(id).Lazy(&c.Password)
 	ds.User_PollCandidateIDs(id).Lazy(&c.PollCandidateIDs)
 	ds.User_PollVotedIDs(id).Lazy(&c.PollVotedIDs)
 	ds.User_Pronoun(id).Lazy(&c.Pronoun)
-	ds.User_SamlID(id).Lazy(&c.SamlID)
 	ds.User_Title(id).Lazy(&c.Title)
 	ds.User_Username(id).Lazy(&c.Username)
 	ds.User_VoteIDs(id).Lazy(&c.VoteIDs)
