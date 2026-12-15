@@ -1122,6 +1122,33 @@ func (r *Fetch) Assignment_Title(assignmentID int) *ValueString {
 	return &ValueString{fetch: r, key: key, required: true}
 }
 
+func (r *Fetch) BlockedSessions_ID(blockedSessionsID int) *ValueInt {
+	key, err := dskey.FromParts("blocked_sessions", blockedSessionsID, "id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) BlockedSessions_SessionID(blockedSessionsID int) *ValueString {
+	key, err := dskey.FromParts("blocked_sessions", blockedSessionsID, "session_id")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) BlockedSessions_Timestamp(blockedSessionsID int) *ValueInt {
+	key, err := dskey.FromParts("blocked_sessions", blockedSessionsID, "timestamp")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
 func (r *Fetch) ChatGroup_ChatMessageIDs(chatGroupID int) *ValueIntSlice {
 	key, err := dskey.FromParts("chat_group", chatGroupID, "chat_message_ids")
 	if err != nil {
@@ -1840,6 +1867,42 @@ func (r *Fetch) ListOfSpeakers_StructureLevelListOfSpeakersIDs(listOfSpeakersID 
 	}
 
 	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) MagicLinks_ID(magicLinksID int) *ValueInt {
+	key, err := dskey.FromParts("magic_links", magicLinksID, "id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) MagicLinks_IDpID(magicLinksID int) *ValueString {
+	key, err := dskey.FromParts("magic_links", magicLinksID, "idp_id")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) MagicLinks_Timestamp(magicLinksID int) *ValueInt {
+	key, err := dskey.FromParts("magic_links", magicLinksID, "timestamp")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) MagicLinks_TokenHash(magicLinksID int) *ValueString {
+	key, err := dskey.FromParts("magic_links", magicLinksID, "token_hash")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
 }
 
 func (r *Fetch) Mediafile_ChildIDs(mediafileID int) *ValueIntSlice {
@@ -8394,15 +8457,6 @@ func (r *Fetch) User_CommitteeManagementIDs(userID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
-func (r *Fetch) User_DefaultPassword(userID int) *ValueString {
-	key, err := dskey.FromParts("user", userID, "default_password")
-	if err != nil {
-		return &ValueString{err: err}
-	}
-
-	return &ValueString{fetch: r, key: key}
-}
-
 func (r *Fetch) User_DefaultVoteWeight(userID int) *ValueDecimal {
 	key, err := dskey.FromParts("user", userID, "default_vote_weight")
 	if err != nil {
@@ -8491,6 +8545,15 @@ func (r *Fetch) User_ID(userID int) *ValueInt {
 	}
 
 	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) User_IDpID(userID int) *ValueString {
+	key, err := dskey.FromParts("user", userID, "idp_id")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
 }
 
 func (r *Fetch) User_IsActive(userID int) *ValueBool {
@@ -8610,15 +8673,6 @@ func (r *Fetch) User_OrganizationManagementLevel(userID int) *ValueEnum[dstypes.
 	return &ValueEnum[dstypes.User_OrganizationManagementLevel]{fetch: r, key: key}
 }
 
-func (r *Fetch) User_Password(userID int) *ValueString {
-	key, err := dskey.FromParts("user", userID, "password")
-	if err != nil {
-		return &ValueString{err: err}
-	}
-
-	return &ValueString{fetch: r, key: key}
-}
-
 func (r *Fetch) User_PollCandidateIDs(userID int) *ValueIntSlice {
 	key, err := dskey.FromParts("user", userID, "poll_candidate_ids")
 	if err != nil {
@@ -8639,15 +8693,6 @@ func (r *Fetch) User_PollVotedIDs(userID int) *ValueIntSlice {
 
 func (r *Fetch) User_Pronoun(userID int) *ValueString {
 	key, err := dskey.FromParts("user", userID, "pronoun")
-	if err != nil {
-		return &ValueString{err: err}
-	}
-
-	return &ValueString{fetch: r, key: key}
-}
-
-func (r *Fetch) User_SamlID(userID int) *ValueString {
-	key, err := dskey.FromParts("user", userID, "saml_id")
 	if err != nil {
 		return &ValueString{err: err}
 	}

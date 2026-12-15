@@ -460,6 +460,11 @@ var RestrictionModes = map[string]string{
 	"assignment_candidate/meeting_user_id": "A",
 	"assignment_candidate/weight":          "A",
 
+	// blocked_sessions
+	"blocked_sessions/id":         "A",
+	"blocked_sessions/session_id": "A",
+	"blocked_sessions/timestamp":  "A",
+
 	// chat_group
 	"chat_group/chat_message_ids": "A",
 	"chat_group/id":               "A",
@@ -557,6 +562,12 @@ var RestrictionModes = map[string]string{
 	"list_of_speakers/speaker_ids":                          "A",
 	"list_of_speakers/structure_level_list_of_speakers_ids": "A",
 	"list_of_speakers/moderator_notes":                      "B",
+
+	// magic_links
+	"magic_links/id":         "A",
+	"magic_links/idp_id":     "A",
+	"magic_links/timestamp":  "A",
+	"magic_links/token_hash": "A",
 
 	// mediafile
 	"mediafile/child_ids":                                "A",
@@ -1372,11 +1383,11 @@ var RestrictionModes = map[string]string{
 	"user/title":                         "A",
 	"user/vote_ids":                      "A",
 	"user/email":                         "B",
+	"user/idp_id":                        "B",
 	"user/is_active":                     "B",
 	"user/last_email_sent":               "B",
 	"user/member_number":                 "B",
 	"user/organization_management_level": "B",
-	"user/saml_id":                       "B",
 	"user/username":                      "B",
 	"user/can_change_own_password":       "D",
 	"user/committee_ids":                 "E",
@@ -1385,8 +1396,6 @@ var RestrictionModes = map[string]string{
 	"user/home_committee_id":             "E",
 	"user/meeting_ids":                   "E",
 	"user/organization_id":               "F",
-	"user/password":                      "G",
-	"user/default_password":              "H",
 
 	// vote
 	"vote/delegated_user_id": "A",
