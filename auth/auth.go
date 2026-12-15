@@ -137,7 +137,7 @@ type payloadIDPAccessToken struct {
 	jwt.RegisteredClaims
 	IDPID    string `json:"sub"`
 	Issuer   string `json:"iss"`
-	OSUserID int    `json:"os_id"`
+	OSUserID int    `json:"external_id"`
 }
 
 // AuthenticatedContext returns a new context that contains a userID.
