@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '473d6ccd135226348478fa250fa75a4c'
+-- MODELS_YML_CHECKSUM = '3aee6b01c9ea9b70025818c1d15c14d1'
 
 
 -- ENUM definitions
@@ -2159,9 +2159,9 @@ CREATE TABLE poll_entitled_user_t (
     delegated_meeting_user_id integer,
     present boolean
         CONSTRAINT required_poll_entitled_user_present NOT NULL,
-    original_meeting_user_id integer,
-    original_delegated_meeting_user_id integer,
-    CONSTRAINT unique_poll_entitled_user_poll_id_meeting_user_id UNIQUE (poll_id, meeting_user_id) DEFERRABLE
+    original_user_id integer,
+    original_delegated_user_id integer,
+    CONSTRAINT unique_poll_entitled_user_poll_id_meeting_user_id_origin21e2c2f UNIQUE (poll_id, meeting_user_id, original_user_id) DEFERRABLE
 );
 
 

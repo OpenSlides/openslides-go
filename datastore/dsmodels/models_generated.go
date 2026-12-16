@@ -7330,16 +7330,16 @@ func (r *Fetch) PollConfigStvScottish(ids ...int) *pollConfigStvScottishBuilder 
 
 // PollEntitledUser has all fields from poll_entitled_user.
 type PollEntitledUser struct {
-	DelegatedMeetingUserID         dsfetch.Maybe[int]
-	ID                             int
-	MeetingUserID                  dsfetch.Maybe[int]
-	OriginalDelegatedMeetingUserID int
-	OriginalMeetingUserID          int
-	PollID                         int
-	Present                        bool
-	DelegatedMeetingUser           *dsfetch.Maybe[MeetingUser]
-	MeetingUser                    *dsfetch.Maybe[MeetingUser]
-	Poll                           *Poll
+	DelegatedMeetingUserID  dsfetch.Maybe[int]
+	ID                      int
+	MeetingUserID           dsfetch.Maybe[int]
+	OriginalDelegatedUserID int
+	OriginalUserID          int
+	PollID                  int
+	Present                 bool
+	DelegatedMeetingUser    *dsfetch.Maybe[MeetingUser]
+	MeetingUser             *dsfetch.Maybe[MeetingUser]
+	Poll                    *Poll
 }
 
 type pollEntitledUserBuilder struct {
@@ -7352,8 +7352,8 @@ func (b *pollEntitledUserBuilder) lazy(ds *Fetch, idI any) *PollEntitledUser {
 	ds.PollEntitledUser_DelegatedMeetingUserID(id).Lazy(&c.DelegatedMeetingUserID)
 	ds.PollEntitledUser_ID(id).Lazy(&c.ID)
 	ds.PollEntitledUser_MeetingUserID(id).Lazy(&c.MeetingUserID)
-	ds.PollEntitledUser_OriginalDelegatedMeetingUserID(id).Lazy(&c.OriginalDelegatedMeetingUserID)
-	ds.PollEntitledUser_OriginalMeetingUserID(id).Lazy(&c.OriginalMeetingUserID)
+	ds.PollEntitledUser_OriginalDelegatedUserID(id).Lazy(&c.OriginalDelegatedUserID)
+	ds.PollEntitledUser_OriginalUserID(id).Lazy(&c.OriginalUserID)
 	ds.PollEntitledUser_PollID(id).Lazy(&c.PollID)
 	ds.PollEntitledUser_Present(id).Lazy(&c.Present)
 	return &c

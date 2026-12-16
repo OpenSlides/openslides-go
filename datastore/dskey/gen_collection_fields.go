@@ -770,8 +770,8 @@ var collectionFields = [...]collectionField{
 	{"poll_entitled_user", "delegated_meeting_user_id"},
 	{"poll_entitled_user", "id"},
 	{"poll_entitled_user", "meeting_user_id"},
-	{"poll_entitled_user", "original_delegated_meeting_user_id"},
-	{"poll_entitled_user", "original_meeting_user_id"},
+	{"poll_entitled_user", "original_delegated_user_id"},
+	{"poll_entitled_user", "original_user_id"},
 	{"poll_entitled_user", "poll_id"},
 	{"poll_entitled_user", "present"},
 	{"poll_option", "A"},
@@ -2528,9 +2528,9 @@ func collectionFieldToID(cf string) int {
 		return 766
 	case "poll_entitled_user/meeting_user_id":
 		return 767
-	case "poll_entitled_user/original_delegated_meeting_user_id":
+	case "poll_entitled_user/original_delegated_user_id":
 		return 768
-	case "poll_entitled_user/original_meeting_user_id":
+	case "poll_entitled_user/original_user_id":
 		return 769
 	case "poll_entitled_user/poll_id":
 		return 770

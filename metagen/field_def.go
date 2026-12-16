@@ -1193,13 +1193,13 @@ var RestrictionModes = map[string]string{
 	"poll_config_stv_scottish/posts":   "A",
 
 	// poll_entitled_user
-	"poll_entitled_user/delegated_meeting_user_id":          "A",
-	"poll_entitled_user/id":                                 "A",
-	"poll_entitled_user/meeting_user_id":                    "A",
-	"poll_entitled_user/original_delegated_meeting_user_id": "A",
-	"poll_entitled_user/original_meeting_user_id":           "A",
-	"poll_entitled_user/poll_id":                            "A",
-	"poll_entitled_user/present":                            "A",
+	"poll_entitled_user/delegated_meeting_user_id":  "A",
+	"poll_entitled_user/id":                         "A",
+	"poll_entitled_user/meeting_user_id":            "A",
+	"poll_entitled_user/original_delegated_user_id": "A",
+	"poll_entitled_user/original_user_id":           "A",
+	"poll_entitled_user/poll_id":                    "A",
+	"poll_entitled_user/present":                    "A",
 
 	// poll_option
 	"poll_option/content_object_id": "A",
