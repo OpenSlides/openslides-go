@@ -6846,8 +6846,8 @@ func (r *Fetch) PollEntitledUser_MeetingUserID(pollEntitledUserID int) *ValueMay
 	return &ValueMaybeInt{fetch: r, key: key}
 }
 
-func (r *Fetch) PollEntitledUser_OriginalDelegatedMeetingUserID(pollEntitledUserID int) *ValueInt {
-	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "original_delegated_meeting_user_id")
+func (r *Fetch) PollEntitledUser_OriginalDelegatedUserID(pollEntitledUserID int) *ValueInt {
+	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "original_delegated_user_id")
 	if err != nil {
 		return &ValueInt{err: err}
 	}
@@ -6855,8 +6855,8 @@ func (r *Fetch) PollEntitledUser_OriginalDelegatedMeetingUserID(pollEntitledUser
 	return &ValueInt{fetch: r, key: key}
 }
 
-func (r *Fetch) PollEntitledUser_OriginalMeetingUserID(pollEntitledUserID int) *ValueInt {
-	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "original_meeting_user_id")
+func (r *Fetch) PollEntitledUser_OriginalUserID(pollEntitledUserID int) *ValueInt {
+	key, err := dskey.FromParts("poll_entitled_user", pollEntitledUserID, "original_user_id")
 	if err != nil {
 		return &ValueInt{err: err}
 	}
