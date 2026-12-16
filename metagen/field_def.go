@@ -1133,11 +1133,11 @@ var RestrictionModes = map[string]string{
 	"organization/limit_of_meetings":                            "C",
 	"organization/limit_of_users":                               "C",
 	"organization/user_ids":                                     "C",
+	"organization/saml_attr_mapping":                            "D",
+	"organization/saml_metadata_idp":                            "D",
+	"organization/saml_metadata_sp":                             "D",
+	"organization/saml_private_key":                             "D",
 	"organization/published_mediafile_ids":                      "E",
-	"organization/saml_attr_mapping":                            "F",
-	"organization/saml_metadata_idp":                            "F",
-	"organization/saml_metadata_sp":                             "F",
-	"organization/saml_private_key":                             "F",
 
 	// organization_tag
 	"organization_tag/color":           "A",
