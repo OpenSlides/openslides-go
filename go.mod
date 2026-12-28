@@ -7,7 +7,7 @@ require (
 	github.com/goccy/go-yaml v1.19.2
 	github.com/golang-jwt/jwt/v4 v4.5.2
 	github.com/gomodule/redigo v1.9.3
-	github.com/jackc/pgx/v5 v5.13.0
+	github.com/jackc/pgx/v5 v5.14.0
 	github.com/ory/dockertest/v4 v4.0.1
 	github.com/ostcar/topic v0.7.0
 	github.com/rs/zerolog v1.35.1
