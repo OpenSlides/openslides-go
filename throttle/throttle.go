@@ -48,10 +48,18 @@ func (tt *Throttler) loop(ctx context.Context, period time.Duration) {
 			}
 		}
 
-		tt.nextFn()
+		// The function needs to be called outside the lock, because
+		// otherwise if it crashes, once another path calls the lock
+		// it can deadlock itself.
+		//
+		// But clearing `nextFn` needs to happen within the lock
+		// for straightforward concurrent access reasons.
+		fn := tt.nextFn
 		tt.nextFn = nil
-
 		tt.cond.L.Unlock()
+
+		fn()
+
 		time.Sleep(period)
 	}
 }
